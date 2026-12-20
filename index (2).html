@@ -1,0 +1,1199 @@
+```html
+<!DOCTYPE html>
+<html lang="hi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>प्रियांशु × कीर्ति | पर्सनल वॉल्ट एवं शोकेस</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311b4e 100%);
+      --glass-bg: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-hover: rgba(255, 255, 255, 0.11);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --accent: #ec4899;
+      --accent-2: #8b5cf6;
+      --accent-glow: rgba(236, 72, 153, 0.35);
+      --code-bg: rgba(2, 6, 23, 0.72);
+      --success: #10b981;
+      --danger: #ef4444;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --radius: 18px;
+      --transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="light"] {
+      --bg-gradient: linear-gradient(135deg, #fdf2f8 0%, #eef2ff 50%, #f5f3ff 100%);
+      --glass-bg: rgba(255, 255, 255, 0.65);
+      --glass-border: rgba(15, 23, 42, 0.1);
+      --glass-hover: rgba(255, 255, 255, 0.88);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --code-bg: rgba(15, 23, 42, 0.92);
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, 'Noto Sans Devanagari', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-main);
+      transition: var(--transition);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* Decorative Background Orbs */
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: -1;
+      opacity: 0.45;
+      animation: float 10s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 320px; height: 320px; background: #ec4899; top: -80px; left: -80px; }
+    .orb-2 { width: 380px; height: 380px; background: #8b5cf6; bottom: -100px; right: -100px; animation-delay: 2s; }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(25px, 20px) scale(1.06); }
+    }
+
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 12px;
+      z-index: 100;
+      margin: 12px auto;
+      max-width: 1168px;
+      border-radius: var(--radius);
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #fff;
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+
+    .brand-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .kirti-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.22), rgba(139, 92, 246, 0.22));
+      border: 1px solid rgba(236, 72, 153, 0.45);
+      color: var(--text-main);
+      margin-left: 4px;
+    }
+
+    .search-box {
+      flex: 1 1 240px;
+      max-width: 360px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 14px 9px 36px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: rgba(0, 0, 0, 0.14);
+      color: var(--text-main);
+      outline: none;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    [data-theme="light"] .search-box input {
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.9rem;
+      opacity: 0.75;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition);
+    }
+
+    .btn:hover {
+      background: var(--glass-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border: none;
+      color: #fff;
+      box-shadow: 0 4px 16px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.95;
+      box-shadow: 0 6px 20px var(--accent-glow);
+    }
+
+    .btn-danger {
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+    [data-theme="light"] .btn-danger { color: #b91c1c; }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      border-radius: 9px;
+    }
+
+    /* Hero Section */
+    .hero {
+      margin: 24px 0 20px;
+      padding: 28px;
+      border-radius: var(--radius);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(236, 72, 153, 0.16);
+      border: 1px solid rgba(236, 72, 153, 0.4);
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .stat-card {
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--glass-border);
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .stat-card:hover {
+      background: var(--glass-hover);
+      transform: translateY(-2px);
+    }
+
+    .stat-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #f472b6, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Filter Tabs & Backup Bar */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 22px 0 18px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .tab.active, .tab:hover {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .backup-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Cards Grid */
+    .vault-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    .vault-card {
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: var(--transition);
+      animation: fadeIn 0.35s ease;
+    }
+
+    .vault-card:hover {
+      transform: translateY(-4px);
+      background: var(--glass-hover);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.2);
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      white-space: nowrap;
+    }
+
+    .card-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .code-preview {
+      background: var(--code-bg);
+      color: #e2e8f0;
+      padding: 12px;
+      border-radius: 12px;
+      font-family: 'Fira Code', 'Consolas', monospace;
+      font-size: 0.8rem;
+      overflow-x: auto;
+      max-height: 150px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .photo-preview {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 12px;
+      cursor: zoom-in;
+      border: 1px solid var(--glass-border);
+      transition: var(--transition);
+    }
+
+    .photo-preview:hover { opacity: 0.92; }
+
+    .id-box {
+      background: rgba(0, 0, 0, 0.18);
+      border: 1px dashed var(--glass-border);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: 'Consolas', monospace;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .doc-box {
+      background: rgba(0, 0, 0, 0.14);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    /* Business / Contact Showcase Section */
+    .contact-section {
+      padding: 28px;
+      border-radius: var(--radius);
+      margin-bottom: 32px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .contact-section h2 {
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+    }
+
+    .contact-section p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 22px 16px 32px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    /* Modals & Lock Screen */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+
+    .overlay.active { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 500px;
+      border-radius: var(--radius);
+      padding: 24px;
+      max-height: 92vh;
+      overflow-y: auto;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text-muted);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border);
+      background: rgba(0, 0, 0, 0.22);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    [data-theme="light"] .form-control {
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .form-control:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    textarea.form-control { min-height: 95px; resize: vertical; }
+
+    .note-box {
+      font-size: 0.78rem;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 9px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+    [data-theme="light"] .note-box { color: #92400e; }
+
+    /* Lightbox */
+    .lightbox-img {
+      max-width: 92vw;
+      max-height: 82vh;
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.88rem;
+      box-shadow: var(--shadow);
+      z-index: 2000;
+      transform: translateY(80px);
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .hero, .contact-section { grid-template-columns: 1fr; padding: 20px; }
+      .navbar { border-radius: 14px; padding: 10px 14px; }
+      .search-box { order: 3; max-width: 100%; flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <!-- Top Navbar -->
+  <header class="navbar glass">
+    <a href="#" class="brand">
+      <div class="brand-logo">P×K</div>
+      <div>
+        <div class="brand-title">प्रियांशु × कीर्ति <span class="kirti-badge">❤️ कीर्ति</span></div>
+      </div>
+    </a>
+
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="कोड, फोटो, दस्तावेज़ या ID खोजें..." />
+    </div>
+
+    <div class="nav-actions">
+      <button class="btn" id="themeToggle" title="थीम बदलें">☀️</button>
+      <button class="btn" id="lockVaultBtn" title="वॉल्ट लॉक करें">🔒 लॉक वॉल्ट</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero glass">
+      <div>
+        <div class="hero-tag">🛡️ पर्सनल सिक्योरिटी &amp; डिजिटल शोकेस · ❤️ कीर्ति</div>
+        <h1>आपका सुरक्षित पर्सनल वॉल्ट एवं स्मार्ट शोकेस</h1>
+        <p>अपने महत्वपूर्ण कोड स्निपेट्स, यादगार तस्वीरें, दस्तावेज़ और आईडी कार्ड को एक ही जगह पर सुंदर ग्लासमोर्फ़िज़्म डैशबोर्ड में व्यवस्थित रखें। तेज़, सुरक्षित और पूरी तरह ब्राउज़र-आधारित।</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="openAddModalBtn">+ आइटम जोड़ें</button>
+          <a href="#contact" class="btn">संपर्क करें</a>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="statCodes">0</div>
+          <div class="stat-label">कोड स्निपेट्स</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statPhotos">0</div>
+          <div class="stat-label">तस्वीरें (Photos)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statDocs">0</div>
+          <div class="stat-label">दस्तावेज़</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statIds">0</div>
+          <div class="stat-label">IDs &amp; कार्ड्स</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Tabs & Backup Controls -->
+    <div class="controls-bar">
+      <div class="tabs" id="categoryTabs">
+        <button class="tab active" data-cat="all">सभी (All)</button>
+        <button class="tab" data-cat="code">कोड स्निपेट्स</button>
+        <button class="tab" data-cat="photo">तस्वीरें</button>
+        <button class="tab" data-cat="doc">दस्तावेज़</button>
+        <button class="tab" data-cat="id">IDs &amp; कार्ड्स</button>
+      </div>
+      <div class="backup-actions">
+        <button class="btn btn-sm" id="exportBtn">⬇️ JSON बैकअप</button>
+        <button class="btn btn-sm" id="importBtn">⬆️ इम्पोर्ट करें</button>
+        <input type="file" id="importFile" accept=".json" style="display:none;" />
+      </div>
+    </div>
+
+    <!-- Vault Cards Grid -->
+    <section class="vault-grid" id="vaultGrid"></section>
+
+    <!-- Business Showcase & Contact Section -->
+    <section class="contact-section glass" id="contact">
+      <div>
+        <h2>हमारे पर्सनल सिक्योरिटी समाधान के बारे में</h2>
+        <p>क्या आप अपने बिज़नेस या पर्सनल इस्तेमाल के लिए ऐसा ही कस्टम, सुरक्षित और आधुनिक डिजिटल वॉल्ट/वेब पोर्टल बनवाना चाहते हैं? हम स्वच्छ डिज़ाइन, तेज़ परफॉर्मेंस और मोबाइल-फर्स्ट अनुभव तैयार करते हैं।</p>
+        <p class="card-meta">📍 उत्तर प्रदेश, भारत · ✉️ संपर्क के लिए दाईं ओर संदेश भेजें</p>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <input type="text" class="form-control" id="cName" placeholder="आपका नाम" required />
+        <input type="email" class="form-control" id="cEmail" placeholder="ईमेल या मोबाइल नंबर" required />
+        <textarea class="form-control" id="cMsg" placeholder="अपनी आवश्यकता या संदेश लिखें..." style="min-height:74px;" required></textarea>
+        <button type="submit" class="btn btn-primary">संदेश भेजें</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 <strong>प्रियांशु × कीर्ति</strong> | स्नेह के साथ निर्मित <span class="kirti-badge">❤️ कीर्ति</span> · पर्सनल सिक्योरिटी वॉल्ट</p>
+  </footer>
+
+  <!-- Add / Edit Modal -->
+  <div class="overlay" id="itemModal">
+    <div class="modal glass">
+      <div class="modal-header">
+        <h3 id="modalTitle">नया आइटम जोड़ें</h3>
+        <button class="btn btn-sm" id="closeItemModal">✕</button>
+      </div>
+      <form id="itemForm">
+        <input type="hidden" id="editId" />
+        <div class="form-group">
+          <label>श्रेणी (Category)</label>
+          <select class="form-control" id="itemCategory" required>
+            <option value="code">कोड स्निपेट</option>
+            <option value="photo">तस्वीर (Photo)</option>
+            <option value="doc">दस्तावेज़ (PDF/Doc)</option>
+            <option value="id">ID / कार्ड</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>शीर्षक (Title)</label>
+          <input type="text" class="form-control" id="itemTitle" placeholder="जैसे: API हेल्पर कोड, आधार कार्ड..." required />
+        </div>
+
+        <!-- Dynamic Fields -->
+        <div id="codeFields">
+          <div class="form-group">
+            <label>भाषा (Language)</label>
+            <input type="text" class="form-control" id="codeLang" placeholder="JavaScript, Python, HTML..." value="JavaScript" />
+          </div>
+          <div class="form-group">
+            <label>कोड</label>
+            <textarea class="form-control" id="codeContent" placeholder="यहाँ अपना कोड पेस्ट करें..."></textarea>
+          </div>
+        </div>
+
+        <div id="photoFields" style="display:none;">
+          <div class="form-group">
+            <label>तस्वीर अपलोड करें (LocalStorage में Base64 के रूप में सेव होगी)</label>
+            <input type="file" class="form-control" id="photoInput" accept="image/*" />
+          </div>
+        </div>
+
+        <div id="docFields" style="display:none;">
+          <div class="form-group">
+            <label>दस्तावेज़ अपलोड करें (PDF/DOC आदि)</label>
+            <input type="file" class="form-control" id="docInput" accept=".pdf,.doc,.docx,.txt" />
+          </div>
+        </div>
+
+        <div id="idFields" style="display:none;">
+          <div class="form-group">
+            <label>कार्ड / ID नंबर</label>
+            <input type="text" class="form-control" id="idNumber" placeholder="जैसे: 1234 5678 9012" />
+          </div>
+          <div class="form-group">
+            <label>जारीकर्ता / प्रकार</label>
+            <input type="text" class="form-control" id="idIssuer" placeholder="जैसे: UIDAI, पैन, बैंक कार्ड" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>नोट्स / टैग्स</label>
+          <input type="text" class="form-control" id="itemNotes" placeholder="महत्वपूर्ण नोट या टैग लिखें..." />
+        </div>
+
+        <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:14px;">
+          <button type="button" class="btn" id="cancelItemBtn">रद्द करें</button>
+          <button type="submit" class="btn btn-primary">वॉल्ट में सेव करें</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PIN Lock Modal -->
+  <div class="overlay" id="pinModal">
+    <div class="modal glass" style="max-width:380px; text-align:center;">
+      <h2 id="pinHeading" style="margin-bottom:8px;">🔒 वॉल्ट लॉक करें</h2>
+      <div class="note-box">
+        नोट: यह पिन केवल आपके ब्राउज़र के <strong>localStorage</strong> में सेव होता है। यह सामान्य ब्राउज़र-स्तरीय सुरक्षा है, वास्तविक एन्क्रिप्शन नहीं।
+      </div>
+      <div class="form-group">
+        <input type="password" inputmode="numeric" maxlength="6" class="form-control" id="pinInput" placeholder="4–6 अंकों का PIN दर्ज करें" style="text-align:center; font-size:1.2rem; letter-spacing:6px;" />
+      </div>
+      <div style="display:flex; gap:8px; justify-content:center;">
+        <button class="btn" id="closePinBtn" style="display:none;">बंद करें</button>
+        <button class="btn btn-primary" id="submitPinBtn">पुष्टि करें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="overlay" id="lightboxModal">
+    <img src="" alt="Preview" class="lightbox-img" id="lightboxImg" />
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'pk_vault_items_v1';
+    const PIN_KEY = 'pk_vault_pin_v1';
+    const THEME_KEY = 'pk_vault_theme_v1';
+
+    let items = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [
+      {
+        id: 'demo-code-1',
+        category: 'code',
+        title: 'सुरक्षित पासवर्ड जनरेटर',
+        lang: 'JavaScript',
+        content: 'const genPass = (len = 12) => Array.from({length: len}, () => "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#"[Math.floor(Math.random()*58)]).join("");',
+        notes: 'यूटिलिटी, सिक्योरिटी',
+        createdAt: new Date().toLocaleDateString('hi-IN')
+      },
+      {
+        id: 'demo-id-1',
+        category: 'id',
+        title: 'डेमो पहचान कार्ड',
+        idNumber: '4829 1930 5542',
+        issuer: 'प्रियांशु × कीर्ति',
+        notes: 'उदाहरण के लिए (डिफ़ॉल्ट रूप से छिपा हुआ)',
+        createdAt: new Date().toLocaleDateString('hi-IN')
+      }
+    ];
+
+    let activeCategory = 'all';
+    let revealedIds = new Set();
+    let isLocked = false;
+    let tempBase64 = '';
+    let tempFileMeta = null;
+
+    // DOM Elements
+    const vaultGrid = document.getElementById('vaultGrid');
+    const searchInput = document.getElementById('searchInput');
+    const toastEl = document.getElementById('toast');
+    const itemModal = document.getElementById('itemModal');
+    const pinModal = document.getElementById('pinModal');
+    const lightboxModal = document.getElementById('lightboxModal');
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      setTimeout(() => toastEl.classList.remove('show'), 2600);
+    }
+
+    function saveItems() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      updateStats();
+      renderVault();
+    }
+
+    function updateStats() {
+      document.getElementById('statCodes').textContent = items.filter(i => i.category === 'code').length;
+      document.getElementById('statPhotos').textContent = items.filter(i => i.category === 'photo').length;
+      document.getElementById('statDocs').textContent = items.filter(i => i.category === 'doc').length;
+      document.getElementById('statIds').textContent = items.filter(i => i.category === 'id').length;
+    }
+
+    function maskNumber(num = '') {
+      const clean = num.replace(/\s+/g, '');
+      if (clean.length <= 4) return '••••';
+      return '•••• •••• ' + clean.slice(-4);
+    }
+
+    function escapeHtml(str = '') {
+      return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function renderVault() {
+      const query = searchInput.value.trim().toLowerCase();
+      const filtered = items.filter(item => {
+        const matchCat = activeCategory === 'all' || item.category === activeCategory;
+        const text = `${item.title} ${item.notes || ''} ${item.lang || ''} ${item.issuer || ''}`.toLowerCase();
+        return matchCat && text.includes(query);
+      });
+
+      if (!filtered.length) {
+        vaultGrid.innerHTML = `<div class="empty-state glass"><h3>कोई आइटम नहीं मिला</h3><p>नया आइटम जोड़ने के लिए "+ आइटम जोड़ें" पर क्लिक करें।</p></div>`;
+        return;
+      }
+
+      vaultGrid.innerHTML = filtered.map(item => {
+        let bodyHtml = '';
+        let badge = '';
+
+        if (item.category === 'code') {
+          badge = escapeHtml(item.lang || 'Code');
+          bodyHtml = `<pre class="code-preview"><code>${escapeHtml(item.content || '')}</code></pre>`;
+        } else if (item.category === 'photo') {
+          badge = 'तस्वीर';
+          bodyHtml = `<img src="${item.dataUrl}" alt="${escapeHtml(item.title)}" class="photo-preview" onclick="openLightbox('${item.id}')" />`;
+        } else if (item.category === 'doc') {
+          badge = item.fileExt || 'DOC';
+          bodyHtml = `
+            <div class="doc-box">
+              <div>
+                <div style="font-size:0.86rem;font-weight:600;">📄 ${escapeHtml(item.fileName || 'दस्तावेज़')}</div>
+                <div class="card-meta">${escapeHtml(item.fileSize || '')}</div>
+              </div>
+              ${item.dataUrl ? `<a href="${item.dataUrl}" download="${escapeHtml(item.fileName || 'document')}" class="btn btn-sm">डाउनलोड</a>` : ''}
+            </div>`;
+        } else if (item.category === 'id') {
+          badge = escapeHtml(item.issuer || 'ID कार्ड');
+          const shown = revealedIds.has(item.id);
+          bodyHtml = `
+            <div class="id-box">
+              <span>${shown ? escapeHtml(item.idNumber || '') : maskNumber(item.idNumber || '')}</span>
+              <button class="btn btn-sm" onclick="toggleReveal('${item.id}')">${shown ? 'छिपाएँ' : 'दिखाएँ'}</button>
+            </div>`;
+        }
+
+        const copyBtn = (item.category === 'code' || item.category === 'id')
+          ? `<button class="btn btn-sm" onclick="copyItem('${item.id}')">📋 कॉपी</button>`
+          : '';
+
+        return `
+          <article class="vault-card glass">
+            <div>
+              <div class="card-header">
+                <h3 class="card-title">${escapeHtml(item.title)}</h3>
+                <span class="badge">${badge}</span>
+              </div>
+              <div class="card-meta" style="margin:6px 0 10px;">${escapeHtml(item.notes || 'कोई नोट नहीं')} · ${item.createdAt || ''}</div>
+              ${bodyHtml}
+            </div>
+            <div class="card-footer">
+              <div style="display:flex;gap:6px;">
+                ${copyBtn}
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-sm" onclick="editItem('${item.id}')">संपादित</button>
+                <button class="btn btn-sm btn-danger" onclick="deleteItem('${item.id}')">हटाएँ</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    window.toggleReveal = (id) => {
+      if (revealedIds.has(id)) revealedIds.delete(id);
+      else revealedIds.add(id);
+      renderVault();
+    };
+
+    window.copyItem = (id) => {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      const text = item.category === 'code' ? item.content : item.idNumber;
+      navigator.clipboard.writeText(text || '').then(() => showToast('क्लिपबोर्ड पर कॉपी हो गया!'));
+    };
+
+    window.openLightbox = (id) => {
+      const item = items.find(i => i.id === id);
+      if (!item || !item.dataUrl) return;
+      document.getElementById('lightboxImg').src = item.dataUrl;
+      lightboxModal.classList.add('active');
+    };
+
+    lightboxModal.addEventListener('click', () => lightboxModal.classList.remove('active'));
+
+    window.deleteItem = (id) => {
+      if (!confirm('क्या आप इस आइटम को वॉल्ट से हटाना चाहते हैं?')) return;
+      items = items.filter(i => i.id !== id);
+      saveItems();
+      showToast('आइटम हटा दिया गया।');
+    };
+
+    window.editItem = (id) => {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      document.getElementById('editId').value = item.id;
+      document.getElementById('modalTitle').textContent = 'आइटम संपादित करें';
+      document.getElementById('itemCategory').value = item.category;
+      document.getElementById('itemTitle').value = item.title;
+      document.getElementById('itemNotes').value = item.notes || '';
+      document.getElementById('codeLang').value = item.lang || 'JavaScript';
+      document.getElementById('codeContent').value = item.content || '';
+      document.getElementById('idNumber').value = item.idNumber || '';
+      document.getElementById('idIssuer').value = item.issuer || '';
+      tempBase64 = item.dataUrl || '';
+      tempFileMeta = item.fileName ? { fileName: item.fileName, fileSize: item.fileSize, fileExt: item.fileExt } : null;
+      toggleFormFields(item.category);
+      itemModal.classList.add('active');
+    };
+
+    function toggleFormFields(cat) {
+      document.getElementById('codeFields').style.display = cat === 'code' ? 'block' : 'none';
+      document.getElementById('photoFields').style.display = cat === 'photo' ? 'block' : 'none';
+      document.getElementById('docFields').style.display = cat === 'doc' ? 'block' : 'none';
+      document.getElementById('idFields').style.display = cat === 'id' ? 'block' : 'none';
+    }
+
+    document.getElementById('itemCategory').addEventListener('change', e => toggleFormFields(e.target.value));
+
+    document.getElementById('openAddModalBtn').addEventListener('click', () => {
+      document.getElementById('itemForm').reset();
+      document.getElementById('editId').value = '';
+      document.getElementById('modalTitle').textContent = 'नया आइटम जोड़ें';
+      tempBase64 = '';
+      tempFileMeta = null;
+      toggleFormFields('code');
+      itemModal.classList.add('active');
+    });
+
+    ['closeItemModal', 'cancelItemBtn'].forEach(id => {
+      document.getElementById(id).addEventListener('click', () => itemModal.classList.remove('active'));
+    });
+
+    document.getElementById('photoInput').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => tempBase64 = ev.target.result;
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('docInput').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const ext = file.name.split('.').pop().toUpperCase();
+      tempFileMeta = {
+        fileName: file.name,
+        fileSize: (file.size / 1024).toFixed(1) + ' KB',
+        fileExt: ext
+      };
+      const reader = new FileReader();
+      reader.onload = ev => tempBase64 = ev.target.result;
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('itemForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const editId = document.getElementById('editId').value;
+      const cat = document.getElementById('itemCategory').value;
+      const obj = {
+        id: editId || 'item-' + Date.now(),
+        category: cat,
+        title: document.getElementById('itemTitle').value.trim(),
+        notes: document.getElementById('itemNotes').value.trim(),
+        createdAt: new Date().toLocaleDateString('hi-IN')
+      };
+
+      if (cat === 'code') {
+        obj.lang = document.getElementById('codeLang').value.trim() || 'Code';
+        obj.content = document.getElementById('codeContent').value;
+      } else if (cat === 'photo') {
+        if (!tempBase64) return showToast('कृपया एक तस्वीर चुनें।');
+        obj.dataUrl = tempBase64;
+      } else if (cat === 'doc') {
+        obj.dataUrl = tempBase64;
+        obj.fileName = tempFileMeta?.fileName || obj.title;
+        obj.fileSize = tempFileMeta?.fileSize || '';
+        obj.fileExt = tempFileMeta?.fileExt || 'DOC';
+      } else if (cat === 'id') {
+        obj.idNumber = document.getElementById('idNumber').value.trim();
+        obj.issuer = document.getElementById('idIssuer').value.trim() || 'ID';
+      }
+
+      if (editId) {
+        const idx = items.findIndex(i => i.id === editId);
+        if (idx > -1) items[idx] = obj;
+      } else {
+        items.unshift(obj);
+      }
+
+      saveItems();
+      itemModal.classList.remove('active');
+      showToast('वॉल्ट में सफलतापूर्वक सेव किया गया!');
+    });
+
+    // Category Tabs
+    document.getElementById('categoryTabs').addEventListener('click', e => {
+      if (!e.target.classList.contains('tab')) return;
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      e.target.classList.add('active');
+      activeCategory = e.target.dataset.cat;
+      renderVault();
+    });
+
+    searchInput.addEventListener('input', renderVault);
+
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    themeToggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+
+    themeToggle.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem(THEME_KEY, next);
+      themeToggle.textContent = next === 'dark' ? '☀️' : '🌙';
+    });
+
+    // Export / Import JSON
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(items, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'priyanshu-kirti-vault-backup.json';
+      a.click();
+      showToast('बैकअप फाइल डाउनलोड हो गई।');
+    });
+
+    document.getElementById('importBtn').addEventListener('click', () => document.getElementById('importFile').click());
+    document.getElementById('importFile').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (Array.isArray(parsed)) {
+            items = parsed;
+            saveItems();
+            showToast('बैकअप सफलतापूर्वक इम्पोर्ट हो गया!');
+          }
+        } catch {
+          showToast('गलत JSON फाइल!');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // PIN Lock Screen Logic
+    const pinHeading = document.getElementById('pinHeading');
+    const pinInput = document.getElementById('pinInput');
+    const closePinBtn = document.getElementById('closePinBtn');
+
+    function openPinModal(mode) {
+      pinInput.value = '';
+      pinModal.classList.add('active');
+      if (mode === 'unlock') {
+        isLocked = true;
+        pinHeading.textContent = '🔒 वॉल्ट अनलॉक करें';
+        closePinBtn.style.display = 'none';
+      } else {
+        isLocked = false;
+        pinHeading.textContent = '🛡️ नया वॉल्ट PIN सेट करें';
+        closePinBtn.style.display = 'inline-flex';
+      }
+    }
+
+    document.getElementById('lockVaultBtn').addEventListener('click', () => {
+      const existingPin = localStorage.getItem(PIN_KEY);
+      openPinModal(existingPin ? 'unlock' : 'set');
+    });
+
+    closePinBtn.addEventListener('click', () => pinModal.classList.remove('active'));
+
+    document.getElementById('submitPinBtn').addEventListener('click', () => {
+      const val = pinInput.value.trim();
+      if (val.length < 4) return showToast('कम से कम 4 अंकों का PIN दर्ज करें।');
+      const existingPin = localStorage.getItem(PIN_KEY);
+
+      if (isLocked && existingPin) {
+        if (val === existingPin) {
+          isLocked = false;
+          pinModal.classList.remove('active');
+          showToast('वॉल्ट अनलॉक हो गया!');
+        } else {
+          showToast('गलत PIN! पुनः प्रयास करें।');
+        }
+      } else {
+        localStorage.setItem(PIN_KEY, val);
+        pinModal.classList.remove('active');
+        showToast('PIN सेट हो गया। अगली बार लॉक बटन से वॉल्ट सुरक्षित करें।');
+      }
+    });
+
+    // Contact Form
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      e.target.reset();
+      showToast('आपका संदेश प्राप्त हुआ! धन्यवाद।');
+    });
+
+    // Initial Load
+    updateStats();
+    renderVault();
+  </script>
+</body>
+</html>
+
+```
